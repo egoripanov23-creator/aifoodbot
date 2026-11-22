@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIFoodBot — считай калории по фото в Telegram</title>
+  <meta name="description" content="AI-бот в Telegram: отправьте фото, голос или текст — получите калории, белки, жиры и углеводы за секунды. Дневник питания и статистика.">
+  <meta property="og:title" content="AIFoodBot — считай калории по фото">
+  <meta property="og:description" content="Отправьте фото блюда — ИИ посчитает КБЖУ и сохранит в дневник. Бесплатно, прямо в Telegram.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://egoripanov23-creator.github.io/aifoodbot/">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Если JavaScript отключён, контент не должен оставаться скрытым -->
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="logo">
+        <span class="logo__mark">🥗</span>
+        <span class="logo__text">AIFood<span>Bot</span></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как работает</a>
+        <a href="#demo">Демо</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" class="btn btn--primary nav__cta js-open-bot">Открыть бота</a>
+      </nav>
+      <a href="#" class="btn btn--primary btn--sm js-open-bot">Открыть бота</a>
+      <button class="nav__burger" id="burger" type="button" aria-label="Открыть меню"
+        aria-controls="navLinks" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <div class="badge reveal">🤖 Работает на нейросетях</div>
+        <h1 class="reveal">Считайте калории <span class="grad">по фото</span> — прямо в Telegram</h1>
+        <p class="hero__sub reveal">
+          Никаких таблиц и ручного ввода. Отправьте фото блюда, голосовое или
+          пару слов — ИИ определит продукты, порции и посчитает калории и БЖУ
+          за несколько секунд.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#" class="btn btn--primary btn--lg js-open-bot">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.9 4.6 18.9 19c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 13.1l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.6.2 1.5 1.9z"/></svg>
+            Открыть в Telegram
+          </a>
+          <a href="#how" class="btn btn--ghost btn--lg">Как это работает</a>
+        </div>
+        <div class="hero__trust reveal">
+          <div class="avatars">
+            <span>👩</span><span>👨</span><span>🧑</span><span>👩‍🦰</span>
+          </div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="hero__trust-text">Уже считают калории без таблиц</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="hero__phone reveal">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="chat">
+              <div class="chat__header">
+                <div class="chat__avatar">🥗</div>
+                <div>
+                  <div class="chat__name">AIFoodBot</div>
+                  <div class="chat__status">bot · онлайн</div>
+                </div>
+              </div>
+              <div class="chat__body">
+                <div class="msg msg--bot">
+                  <div class="msg__bubble">
+                    👋 Привет! Отправь фото еды, и я посчитаю калории и БЖУ.
+                  </div>
+                </div>
+                <div class="msg msg--user">
+                  <div class="msg__bubble msg__bubble--photo">
+                    <div class="food-photo">🍗🥗</div>
+                    <div class="msg__caption">Курица с рисом и салатом</div>
+                  </div>
+                </div>
+                <div class="msg msg--bot">
+                  <div class="msg__bubble">
+                    <b>🍽 Что я нашёл:</b><br>
+                    • Куриная грудка · 150 г — <b>248</b> ккал<br>
+                    • Рис варёный · 180 г — <b>234</b> ккал<br>
+                    • Салат овощной · 100 г — <b>45</b> ккал<br><br>
+                    <b>Итого: 527 ккал</b><br>
+                    Б 38 · Ж 12 · У 61
+                  </div>
+                </div>
+                <div class="msg msg--bot">
+                  <div class="msg__buttons">
+                    <span>✅ В дневник</span><span>🔄 Пересчитать</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chat__input">
+                <span>Сообщение…</span>
+                <div class="chat__send">➤</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-card--1">
+          <div class="float-card__icon">🔥</div>
+          <div>
+            <div class="float-card__value">527 ккал</div>
+            <div class="float-card__label">распознано</div>
+          </div>
+        </div>
+        <div class="float-card float-card--2">
+          <div class="float-card__icon">⚡</div>
+          <div>
+            <div class="float-card__value">~5 сек</div>
+            <div class="float-card__label">на запись</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats">
+    <div class="container stats__grid">
+      <div class="stat reveal">
+        <div class="stat__value" data-count="5">5</div>
+        <div class="stat__suffix">сек</div>
+        <div class="stat__label">среднее время записи</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__value" data-count="3">3</div>
+        <div class="stat__suffix"></div>
+        <div class="stat__label">способа ввода: фото, голос, текст</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__value" data-count="24">24</div>
+        <div class="stat__suffix">/7</div>
+        <div class="stat__label">доступен в Telegram</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__value" data-count="0">0</div>
+        <div class="stat__suffix">₽</div>
+        <div class="stat__label">бесплатно на старте</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section__head">
+        <div class="badge reveal">Возможности</div>
+        <h2 class="reveal">Всё, что нужно, <span class="grad">в одном чате</span></h2>
+        <p class="section__sub reveal">
+          Забудьте про поиск продуктов в базах и ручной ввод граммов.
+          Просто расскажите боту, что съели.
+        </p>
+      </div>
+
+      <div class="features">
+        <article class="feature reveal">
+          <div class="feature__icon">📸</div>
+          <h3>Распознавание по фото</h3>
+          <p>Сфотографируйте тарелку сверху — нейросеть найдёт все продукты, оценит порции и посчитает КБЖУ.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon">🎤</div>
+          <h3>Голосовой ввод</h3>
+          <p>Руки заняты? Наговорите: «двести грамм курицы и сто грамм риса» — бот расшифрует и посчитает.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon">⌨️</div>
+          <h3>Текст в любом виде</h3>
+          <p>«2 яйца, тост с маслом и капучино» — понимает естественную речь, без сложных форм.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon">📊</div>
+          <h3>Дневник питания</h3>
+          <p>Все приёмы пищи сохраняются по дням. Смотрите, сколько съели и сколько осталось до цели.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon">📈</div>
+          <h3>Статистика за неделю</h3>
+          <p>Средние калории, динамика и прогресс — одним сообщением по команде /week.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon">🎯</div>
+          <h3>Личная цель</h3>
+          <p>Выберите норму калорий из пресетов или задайте свою — бот будет считать остаток на день.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section section--alt" id="how">
+    <div class="container">
+      <div class="section__head">
+        <div class="badge reveal">Как работает</div>
+        <h2 class="reveal">Три шага до <span class="grad">результата</span></h2>
+        <p class="section__sub reveal">Никакой установки приложений и регистраций — всё внутри Telegram.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step__num">1</div>
+          <h3>Откройте бота</h3>
+          <p>Нажмите «Открыть в Telegram» и запустите бота командой /start.</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step reveal">
+          <div class="step__num">2</div>
+          <h3>Отправьте еду</h3>
+          <p>Фото тарелки, голосовое или текст — любым удобным способом.</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step reveal">
+          <div class="step__num">3</div>
+          <h3>Получите КБЖУ</h3>
+          <p>Бот покажет калории и макросы. Нажмите «В дневник» — запись сохранена.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEMO ===== -->
+  <section class="section" id="demo">
+    <div class="container demo">
+      <div class="demo__content">
+        <div class="badge reveal">Пример</div>
+        <h2 class="reveal">Посмотрите, как это <span class="grad">выглядит</span></h2>
+        <p class="reveal">
+          Бот отвечает структурно и по делу: список продуктов с весом,
+          калории, белки, жиры и углеводы, итог по блюду.
+        </p>
+        <ul class="checklist reveal">
+          <li>✅ Оценка порции по размеру тарелки и приборов</li>
+          <li>✅ Учёт подписи: «300 г», «половина порции», «2 куска»</li>
+          <li>✅ Расчёт по стандартным таблицам состава продуктов</li>
+          <li>✅ Сохранение в дневник одним нажатием</li>
+        </ul>
+        <a href="#" class="btn btn--primary btn--lg js-open-bot reveal">Попробовать бесплатно</a>
+      </div>
+
+      <div class="demo__chat reveal">
+        <div class="chat chat--standalone">
+          <div class="chat__header">
+            <div class="chat__avatar">🥗</div>
+            <div>
+              <div class="chat__name">AIFoodBot</div>
+              <div class="chat__status">bot</div>
+            </div>
+          </div>
+          <div class="chat__body">
+            <div class="msg msg--user">
+              <div class="msg__bubble">На завтрак было два яйца, тост с маслом и кофе с молоком</div>
+            </div>
+            <div class="msg msg--bot">
+              <div class="msg__bubble">
+                <b>🍽 Что я нашёл:</b><br>
+                • Яйцо куриное · 2 шт (110 г) — <b>171</b> ккал<br>
+                • Тост пшеничный · 40 г — <b>106</b> ккал<br>
+                • Масло сливочное · 10 г — <b>75</b> ккал<br>
+                • Кофе с молоком · 200 мл — <b>35</b> ккал<br><br>
+                <b>Итого: 387 ккал</b><br>
+                Б 18 · Ж 21 · У 31
+              </div>
+            </div>
+            <div class="msg msg--bot">
+              <div class="msg__buttons">
+                <span>✅ В дневник</span><span>🔄 Пересчитать</span><span>❌ Отмена</span>
+              </div>
+            </div>
+          </div>
+          <div class="chat__input">
+            <span>Сообщение…</span>
+            <div class="chat__send">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section section--alt" id="faq">
+    <div class="container container--narrow">
+      <div class="section__head">
+        <div class="badge reveal">FAQ</div>
+        <h2 class="reveal">Частые <span class="grad">вопросы</span></h2>
+      </div>
+
+      <div class="faq">
+        <details class="faq__item reveal">
+          <summary>Это бесплатно?</summary>
+          <p>Да, базовые функции доступны бесплатно. Бот работает внутри Telegram — скачивать приложение не нужно.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Насколько точно считаются калории?</summary>
+          <p>Точность зависит от качества фото и сложности блюда. В среднем это ±20% — как и у любого способа оценки без весов. Укажите вес в подписи, чтобы повысить точность.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Нужно ли устанавливать приложение?</summary>
+          <p>Нет. Бот живёт в Telegram на телефоне, планшете и компьютере. Откройте чат и отправьте сообщение.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Работает ли с домашней едой?</summary>
+          <p>Да. Опишите блюдо текстом или голосом — «борщ с говядиной и сметаной» — бот разберёт состав и посчитает.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Какие данные вы храните?</summary>
+          <p>Только ваш Telegram ID, имя и записи о питании — они нужны для дневника и статистики. Данные не передаются третьим лицам.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Это медицинский продукт?</summary>
+          <p>Нет. Все расчёты приблизительные и не заменяют консультацию врача или нутрициолога.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="cta__glow"></div>
+    <div class="container cta__inner reveal">
+      <h2>Начните считать калории <span class="grad">уже сегодня</span></h2>
+      <p>Откройте бота в Telegram и отправьте первое фото — это займёт меньше минуты.</p>
+      <a href="#" class="btn btn--primary btn--lg js-open-bot">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.9 4.6 18.9 19c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 13.1l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.6.2 1.5 1.9z"/></svg>
+        Открыть AIFoodBot
+      </a>
+      <div class="cta__note">Бесплатно · Без установки · Работает 24/7</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo">
+          <span class="logo__mark">🥗</span>
+          <span class="logo__text">AIFood<span>Bot</span></span>
+        </a>
+        <p>AI-счётчик калорий в Telegram. Фото, голос и текст — без рутины.</p>
+      </div>
+      <div class="footer__links">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как работает</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" class="js-open-bot">Открыть бота</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> AIFoodBot</span>
+      <span>Не является медицинским продуктом. Расчёты приблизительные.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

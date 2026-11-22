@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#9be15d" opacity="0.07"/>
+    </pattern>
+    <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#9be15d" stroke-width="0.4" opacity="0.05"/>
+    </pattern>
+    <pattern id="dots-lg" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="40" cy="40" r="2" fill="#4ade80" opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <!-- Base transparent, three layered patterns -->
+  <rect width="400" height="400" fill="url(#grid)"/>
+  <rect width="400" height="400" fill="url(#dots)"/>
+  <rect width="400" height="400" fill="url(#dots-lg)"/>
+</svg>

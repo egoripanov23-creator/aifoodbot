@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b09"/>
+      <stop offset="100%" stop-color="#0d1f12"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9be15d"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="glow-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9be15d" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#9be15d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glow-right" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="center-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9be15d" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#9be15d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg-grad)"/>
+
+  <!-- Glow blobs -->
+  <ellipse cx="180" cy="315" rx="320" ry="260" fill="url(#glow-left)"/>
+  <ellipse cx="1050" cy="200" rx="260" ry="200" fill="url(#glow-right)"/>
+  <rect width="1200" height="630" fill="url(#center-glow)"/>
+
+  <!-- Dot grid pattern -->
+  <g opacity="0.06">
+    <pattern id="og-dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1" fill="#9be15d"/>
+    </pattern>
+    <rect width="1200" height="630" fill="url(#og-dots)"/>
+  </g>
+
+  <!-- Decorative arc lines top-right -->
+  <g opacity="0.1" fill="none" stroke="#9be15d" stroke-width="1">
+    <circle cx="1100" cy="80" r="80"/>
+    <circle cx="1100" cy="80" r="120"/>
+    <circle cx="1100" cy="80" r="160"/>
+  </g>
+
+  <!-- Decorative arc lines bottom-left -->
+  <g opacity="0.08" fill="none" stroke="#4ade80" stroke-width="1">
+    <circle cx="100" cy="560" r="70"/>
+    <circle cx="100" cy="560" r="110"/>
+    <circle cx="100" cy="560" r="150"/>
+  </g>
+
+  <!-- Left decorative leaf icon -->
+  <g transform="translate(80, 220)" opacity="0.55">
+    <!-- Stem -->
+    <path d="M32 100 L32 55" stroke="url(#accent-grad)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Leaf left -->
+    <path d="M32 75 C22 68 15 57 20 47 C24 53 29 62 32 75Z" fill="url(#accent-grad)"/>
+    <!-- Leaf right -->
+    <path d="M32 68 C42 61 49 50 44 40 C40 46 35 55 32 68Z" fill="url(#accent-grad)" opacity="0.75"/>
+    <!-- Fork handle -->
+    <rect x="29.5" y="105" width="5" height="18" rx="2.5" fill="url(#accent-grad)"/>
+    <!-- Fork tines -->
+    <rect x="26" y="22" width="2.2" height="12" rx="1.1" fill="url(#accent-grad)"/>
+    <rect x="30.9" y="22" width="2.2" height="12" rx="1.1" fill="url(#accent-grad)"/>
+    <rect x="35.8" y="22" width="2.2" height="12" rx="1.1" fill="url(#accent-grad)"/>
+    <!-- Fork bridge -->
+    <path d="M26 34 Q32 40 38 34" stroke="url(#accent-grad)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <line x1="32" y1="39" x2="32" y2="105" stroke="url(#accent-grad)" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right decorative fork icon -->
+  <g transform="translate(1060, 390) scale(0.7)" opacity="0.4">
+    <rect x="29.5" y="40" width="5" height="80" rx="2.5" fill="url(#accent-grad)"/>
+    <rect x="26" y="0" width="2.2" height="30" rx="1.1" fill="url(#accent-grad)"/>
+    <rect x="30.9" y="0" width="2.2" height="30" rx="1.1" fill="url(#accent-grad)"/>
+    <rect x="35.8" y="0" width="2.2" height="30" rx="1.1" fill="url(#accent-grad)"/>
+    <path d="M26 30 Q32 36 38 30" stroke="url(#accent-grad)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <line x1="32" y1="36" x2="32" y2="40" stroke="url(#accent-grad)" stroke-width="2.2"/>
+  </g>
+
+  <!-- Thin horizontal divider line with gradient -->
+  <line x1="160" y1="390" x2="1040" y2="390" stroke="url(#accent-grad)" stroke-width="1" opacity="0.2"/>
+
+  <!-- Main title -->
+  <text
+    x="600" y="310"
+    font-family="Manrope, Arial, sans-serif"
+    font-size="112"
+    font-weight="800"
+    fill="url(#accent-grad)"
+    text-anchor="middle"
+    letter-spacing="-2"
+  >AIFoodBot</text>
+
+  <!-- Subtitle -->
+  <text
+    x="600" y="435"
+    font-family="Manrope, Arial, sans-serif"
+    font-size="36"
+    font-weight="400"
+    fill="#c8f0a8"
+    text-anchor="middle"
+    opacity="0.75"
+    letter-spacing="0.5"
+  >Калории по фото в Telegram</text>
+
+  <!-- Small decorative dots row -->
+  <g fill="#9be15d" opacity="0.35">
+    <circle cx="530" cy="490" r="3"/>
+    <circle cx="560" cy="490" r="3"/>
+    <circle cx="590" cy="490" r="3"/>
+    <circle cx="620" cy="490" r="3"/>
+    <circle cx="650" cy="490" r="3"/>
+    <circle cx="680" cy="490" r="3"/>
+  </g>
+
+  <!-- Bottom tag -->
+  <rect x="488" y="510" width="224" height="40" rx="20" fill="#9be15d" fill-opacity="0.08" stroke="#9be15d" stroke-width="1" stroke-opacity="0.25"/>
+  <text
+    x="600" y="535"
+    font-family="Manrope, Arial, sans-serif"
+    font-size="18"
+    font-weight="600"
+    fill="#9be15d"
+    text-anchor="middle"
+    opacity="0.7"
+    letter-spacing="1.5"
+  >AI · ФОТО · КАЛОРИИ</text>
+</svg>

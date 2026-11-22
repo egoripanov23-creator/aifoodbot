@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9be15d"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <clipPath id="circle-clip">
+      <circle cx="64" cy="64" r="60"/>
+    </clipPath>
+  </defs>
+
+  <!-- Круглый фон -->
+  <circle cx="64" cy="64" r="60" fill="#0f1f14"/>
+
+  <!-- Росток / лист — стебель -->
+  <path d="M64 95 L64 55" stroke="url(#lg)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Лист левый -->
+  <path d="M64 72 C54 65 46 54 52 44 C56 50 62 58 64 72Z"
+        fill="url(#lg)" opacity="0.95"/>
+
+  <!-- Лист правый -->
+  <path d="M64 65 C74 58 82 47 76 37 C72 43 66 51 64 65Z"
+        fill="url(#lg)" opacity="0.75"/>
+
+  <!-- Вилка — ручка -->
+  <rect x="61" y="78" width="6" height="22" rx="3" fill="url(#lg)"/>
+
+  <!-- Вилка — зубцы -->
+  <rect x="58" y="30" width="2.5" height="14" rx="1.25" fill="url(#lg)"/>
+  <rect x="62.75" y="30" width="2.5" height="14" rx="1.25" fill="url(#lg)"/>
+  <rect x="67.5" y="30" width="2.5" height="14" rx="1.25" fill="url(#lg)"/>
+
+  <!-- Вилка — перемычка -->
+  <path d="M58 44 Q64 50 70 44" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <line x1="64" y1="49" x2="64" y2="78" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Обводка круга -->
+  <circle cx="64" cy="64" r="60" fill="none" stroke="url(#lg)" stroke-width="2" opacity="0.4"/>
+</svg>
