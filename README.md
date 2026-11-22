@@ -34,11 +34,12 @@ AI-бот для подсчёта калорий в Telegram + лендинг д
 
 ## 🌐 Лендинг
 
-- Исходники: `aifoodbot/site/`
+- Исходники: `aifoodbot/site/` (копия для Pages — в папке `docs/`)
 - Локальный просмотр: `cd aifoodbot/site; python -m http.server 8080`
-- Деплой: GitHub Pages через workflow `.github/workflows/pages.yml`
-  (Settings → Pages → Source: **GitHub Actions**).
-- Не забудьте заменить `YOUR_BOT_USERNAME` в `aifoodbot/site/script.js`.
+- Деплой: GitHub Pages из папки `docs/` на ветке `main`
+  (Settings → Pages → Source: **Deploy from a branch** → `main` → `/docs`).
+- Не забудьте заменить `YOUR_BOT_USERNAME` в `aifoodbot/site/script.js`
+  (и в `docs/script.js`).
 
 ## 🤖 Команда агентов
 
